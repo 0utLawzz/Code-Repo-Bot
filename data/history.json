@@ -27,6 +27,33 @@
       "generated_at_utc": "2026-11-21T21:27:10.172894+00:00",
       "run_slot": "evening",
       "output": "outputs/20261121-212710-evening-small-steps-every-day-lead-to-big-changes.md"
+    },
+    {
+      "quote_id": "chatgpt-20261129-01",
+      "quote_text": "Better Questions Shift The Frame.",
+      "quote_hash": "4be39f244d7e1341c842ab0e76951f68e91f457c7f2ea5493b9650f90c390565",
+      "style": "Kinetic Editorial / Swiss Grid",
+      "generated_at_utc": "2026-11-29T03:33:14Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261129-chatgpt-01-better-questions-shift-the-frame.md"
+    },
+    {
+      "quote_id": "chatgpt-20261129-02",
+      "quote_text": "Practice Makes Potential Visible.",
+      "quote_hash": "3b4fac87693b638d46b343330cba7aaaaf765af0f69c84e8bec1016c84ad265c",
+      "style": "Minimal Bold / Swiss Grid",
+      "generated_at_utc": "2026-11-29T03:33:14Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261129-chatgpt-02-practice-makes-potential-visible.md"
+    },
+    {
+      "quote_id": "chatgpt-20261129-03",
+      "quote_text": "Your Voice Belongs In The Room.",
+      "quote_hash": "11221df75392c7256e47738441d94af89d1744537cbb3bce11bc315fae3c1151",
+      "style": "Minimal Bold / Experimental Type",
+      "generated_at_utc": "2026-11-29T03:33:14Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261129-chatgpt-03-your-voice-belongs-in-the-room.md"
     }
   ]
 }
