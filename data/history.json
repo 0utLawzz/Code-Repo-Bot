@@ -54,6 +54,33 @@
       "generated_at_utc": "2026-11-29T03:33:14Z",
       "run_slot": "chatgpt-daily-batch",
       "output": "outputs/20261129-chatgpt-03-your-voice-belongs-in-the-room.md"
+    },
+    {
+      "quote_id": "chatgpt-20261130-01",
+      "quote_text": "Strength Can Change Its Shape.",
+      "quote_hash": "8590f03a7ff021bdf8cda72ed4eef78715f459c5457f02bb9bae152d003d738c",
+      "style": "Retro Earth Tone / sculptural paper relief",
+      "generated_at_utc": "2026-11-30T03:48:52Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261130-chatgpt-01-strength-can-change-its-shape.md"
+    },
+    {
+      "quote_id": "chatgpt-20261130-02",
+      "quote_text": "Commitment Outlasts Inspiration.",
+      "quote_hash": "9051d0012ad43d0ac5c9a5b701d8a71d76e7788e88494bfb1f42c2c763461d62",
+      "style": "Kinetic Editorial / deep navy grid",
+      "generated_at_utc": "2026-11-30T03:48:52Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261130-chatgpt-02-commitment-outlasts-inspiration.md"
+    },
+    {
+      "quote_id": "chatgpt-20261130-03",
+      "quote_text": "Make The Unexpected Useful.",
+      "quote_hash": "494137164954b6e5b55986e263cc0c43b964ffa8d880db8bb6f0a85193abe621",
+      "style": "Experimental Type / soft lilac editorial",
+      "generated_at_utc": "2026-11-30T03:48:52Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261130-chatgpt-03-make-the-unexpected-useful.md"
     }
   ]
 }
