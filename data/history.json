@@ -108,6 +108,33 @@
       "generated_at_utc": "2026-11-30T04:01:06Z",
       "run_slot": "chatgpt-daily-batch",
       "output": "outputs/20261130-chatgpt-06-make-something-before-you-judge-it.md"
+    },
+    {
+      "quote_id": "chatgpt-20261201-01",
+      "quote_text": "Even Roots Work In Darkness.",
+      "quote_hash": "902f022585fbb768a98eea37b93544ebbe71f8707a442fe372a603378073d5ae",
+      "style": "Retro Earth Tone / botanical woodcut",
+      "generated_at_utc": "2026-12-01T03:52:34Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261201-chatgpt-01-even-roots-work-in-darkness.md"
+    },
+    {
+      "quote_id": "chatgpt-20261201-02",
+      "quote_text": "Wonder Is A Working Skill.",
+      "quote_hash": "d2e6dedd9ff980965ab1a161844da24d6b21a5db0ab8f47c279e81f72fa6ddad",
+      "style": "Experimental Type / Swiss Grid orbital editorial",
+      "generated_at_utc": "2026-12-01T03:52:34Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261201-chatgpt-02-wonder-is-a-working-skill.md"
+    },
+    {
+      "quote_id": "chatgpt-20261201-03",
+      "quote_text": "Your Worth Is Not A Metric.",
+      "quote_hash": "31794f4596765a8bfc2655b03f63d72cead23ca03702abaf3c29570359428466",
+      "style": "Minimal Bold / Neo-Brutalist editorial",
+      "generated_at_utc": "2026-12-01T03:52:34Z",
+      "run_slot": "chatgpt-daily-batch",
+      "output": "outputs/20261201-chatgpt-03-your-worth-is-not-a-metric.md"
     }
   ]
 }
