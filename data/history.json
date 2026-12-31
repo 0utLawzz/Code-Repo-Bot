@@ -135,6 +135,19 @@
       "generated_at_utc": "2026-12-01T03:52:34Z",
       "run_slot": "chatgpt-daily-batch",
       "output": "outputs/20261201-chatgpt-03-your-worth-is-not-a-metric.md"
+    },
+    {
+      "quote_id": "q005",
+      "quote_text": "Make progress, not excuses.",
+      "quote_hash": "518ad9f8b1faa0f0da911684404fd09bf287d7fcc2e8890f7387d53ed98c5fd9",
+      "style": "Minimal Bold",
+      "generated_at_utc": "2026-12-31T23:59:34.561408+00:00",
+      "run_slot": "manual",
+      "output": "outputs/20261231-235934-manual-make-progress-not-excuses.md",
+      "image_path": "outputs/images/20261231-235934-manual-make-progress-not-excuses-q005.png",
+      "image_sha256": "6811a00751c15b2287412c4e43f5e5a135ac6362df6646d250784b72513bb106",
+      "rendered_at_utc": "2026-12-31T23:59:35.982615+00:00",
+      "generation_key": "53058889802"
     }
   ]
 }
