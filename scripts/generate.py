@@ -89,6 +89,11 @@ def main() -> None:
         for item in generated if item.get("quote_text")
     }
 
+    # Existing legacy image proofs also reserve their quote IDs.
+    image_dir = OUTPUT_DIR / "images"
+    used_ids.update(match.group(1) for path in image_dir.glob("*")
+                    if path.is_file() and (match := re.search(r"(?:^|[-_])(q\d+)(?:[-_.]|$)", path.name, re.I)))
+
     available = []
     for quote in quotes:
         quote_id = quote.get("id")
@@ -108,7 +113,7 @@ def main() -> None:
         return
 
     run_time = datetime.now(timezone.utc)
-    slot = os.environ.get("RUN_SLOT", "manual")
+    slot = slug(os.environ.get("RUN_SLOT", "manual"))
     style = STYLES[len(generated) % len(STYLES)]
     quote = available[0]
     quote_text = quote["text"]

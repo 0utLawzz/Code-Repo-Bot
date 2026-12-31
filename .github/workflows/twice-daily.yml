@@ -1,8 +1,9 @@
 name: Typography Poster — Twice Daily
 
 on:
-  # TEMPORARILY PAUSED: ChatGPT + Make will own brief/image orchestration.
-  # Keep workflow_dispatch so this workflow can be manually tested or re-enabled later.
+  schedule:
+    - cron: "0 4 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       run_slot:
@@ -18,8 +19,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate-design-brief:
-    runs-on: ubuntu-latest
+  generate-poster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,19 +31,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run skill-first generator
+      - name: Install pinned renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/poster-renderer" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.63.0
+          echo "NODE_PATH=$RUNNER_TEMP/poster-renderer/node_modules" >> "$GITHUB_ENV"
+          google-chrome --version
+
+      - name: Generate and render actual 4:5 PNG
         env:
           RUN_SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.run_slot || (github.event.schedule == '0 4 * * *' && 'morning' || 'evening') }}
-        run: python scripts/generate.py
+          GENERATION_KEY: ${{ github.run_id }}
+        run: python scripts/generate_and_render.py
 
-      - name: Commit generated brief and duplicate history
+      - name: Commit poster, brief and duplicate history
         run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
+          git add data/history.json outputs/
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/history.json outputs/
-            git commit -m "Generate scheduled typography design brief"
+            git commit -m "Generate typography poster and brief"
             git push
           else
-            echo "No new quote available; nothing to commit."
+            echo "No new poster; nothing to commit."
           fi

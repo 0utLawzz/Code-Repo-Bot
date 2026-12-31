@@ -1,7 +1,7 @@
 # Typography Poster Automation Blueprint
 
-Status: transition / build phase
-Owner: ChatGPT (creative direction, brief writing, queue supervision) + Make.com (recurring execution)
+Status: GitHub Actions poster generation active; external publishing not configured
+Owner: ChatGPT + GitHub Actions (scheduled local-template rendering)
 Primary repository: https://github.com/0utLawzz/Code-Repo-Bot
 Branch: main
 
@@ -12,7 +12,7 @@ Branch: main
 - Make is intended to poll the repository on a recurring schedule (target: hourly), claim pending jobs, call the selected image-generation provider, upload the resulting image into `outputs/images/`, then update the same job to `completed`.
 - ChatGPT periodically checks the queue and generated image folder, picks completed images, and prepares a publishing payload.
 - Publishing is a separate stage. Do not publish until a social channel is connected and explicitly selected.
-- The existing GitHub Actions workflow is temporarily paused; retain it for later reuse.
+- The GitHub Actions workflow now creates real PNGs twice daily, plus briefs and history. The Make workflow below is a historical integration plan, not active.
 
 ## Job lifecycle
 
@@ -73,4 +73,4 @@ When a job is overdue, retry it within a bounded attempt count, then mark it fai
 - A completed job must not generate again.
 - An uploaded image must not be overwritten by a retry; use a unique output filename per job.
 - Publishing must use a separate status transition and save the social post ID / URL.
-- Keep the GitHub Actions workflow file; only its scheduled cron trigger is paused.
+- Keep the GitHub Actions workflow as the single recurring generator. Do not activate the old Make polling plan concurrently.

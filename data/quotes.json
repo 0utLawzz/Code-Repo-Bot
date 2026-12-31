@@ -1,14 +1,290 @@
 [
-  {"id":"q001","text":"Don't stop until you're proud."},
-  {"id":"q002","text":"Create your own future."},
-  {"id":"q003","text":"Small steps every day lead to big changes."},
-  {"id":"q004","text":"Your only limit is your mind."},
-  {"id":"q005","text":"Make progress, not excuses."},
-  {"id":"q006","text":"Discipline creates freedom."},
-  {"id":"q007","text":"Dream it. Plan it. Do it."},
-  {"id":"q008","text":"Be stronger than your excuses."},
-  {"id":"q009","text":"The best time to begin is now."},
-  {"id":"q010","text":"Stay focused on what matters."},
-  {"id":"q011","text":"Turn your effort into your advantage."},
-  {"id":"q012","text":"Become the person you believe you can be."}
+  {
+    "id": "q001",
+    "text": "Don't stop until you're proud."
+  },
+  {
+    "id": "q002",
+    "text": "Create your own future."
+  },
+  {
+    "id": "q003",
+    "text": "Small steps every day lead to big changes."
+  },
+  {
+    "id": "q004",
+    "text": "Your only limit is your mind."
+  },
+  {
+    "id": "q005",
+    "text": "Make progress, not excuses."
+  },
+  {
+    "id": "q006",
+    "text": "Discipline creates freedom."
+  },
+  {
+    "id": "q007",
+    "text": "Dream it. Plan it. Do it."
+  },
+  {
+    "id": "q008",
+    "text": "Be stronger than your excuses."
+  },
+  {
+    "id": "q009",
+    "text": "The best time to begin is now."
+  },
+  {
+    "id": "q010",
+    "text": "Stay focused on what matters."
+  },
+  {
+    "id": "q011",
+    "text": "Turn your effort into your advantage."
+  },
+  {
+    "id": "q012",
+    "text": "Become the person you believe you can be."
+  },
+  {
+    "id": "q013",
+    "text": "Quiet effort builds a loud future."
+  },
+  {
+    "id": "q014",
+    "text": "Choose the work that changes you."
+  },
+  {
+    "id": "q015",
+    "text": "Let your habits earn your confidence."
+  },
+  {
+    "id": "q016",
+    "text": "Make room for the person you are becoming."
+  },
+  {
+    "id": "q017",
+    "text": "A small promise kept is a powerful beginning."
+  },
+  {
+    "id": "q018",
+    "text": "Move with purpose, not applause."
+  },
+  {
+    "id": "q019",
+    "text": "Patience is effort without panic."
+  },
+  {
+    "id": "q020",
+    "text": "Give your focus a destination."
+  },
+  {
+    "id": "q021",
+    "text": "The next step deserves your attention."
+  },
+  {
+    "id": "q022",
+    "text": "Be steady when the outcome is uncertain."
+  },
+  {
+    "id": "q023",
+    "text": "Build something your future self can trust."
+  },
+  {
+    "id": "q024",
+    "text": "Progress needs practice more than perfection."
+  },
+  {
+    "id": "q025",
+    "text": "Your courage can begin in a whisper."
+  },
+  {
+    "id": "q026",
+    "text": "A clear direction makes small steps count."
+  },
+  {
+    "id": "q027",
+    "text": "What you repeat becomes your rhythm."
+  },
+  {
+    "id": "q028",
+    "text": "Take the lesson, leave the regret."
+  },
+  {
+    "id": "q029",
+    "text": "Make today useful, not merely busy."
+  },
+  {
+    "id": "q030",
+    "text": "Let patience protect your progress."
+  },
+  {
+    "id": "q031",
+    "text": "Show up even when the result is invisible."
+  },
+  {
+    "id": "q032",
+    "text": "The work remembers every honest effort."
+  },
+  {
+    "id": "q033",
+    "text": "Grow at a pace you can sustain."
+  },
+  {
+    "id": "q034",
+    "text": "A brave decision can be a quiet one."
+  },
+  {
+    "id": "q035",
+    "text": "Give discipline a gentle purpose."
+  },
+  {
+    "id": "q036",
+    "text": "Move beyond the excuse, one choice at a time."
+  },
+  {
+    "id": "q037",
+    "text": "Your energy belongs where your values live."
+  },
+  {
+    "id": "q038",
+    "text": "Finish one thing before chasing ten."
+  },
+  {
+    "id": "q039",
+    "text": "Let the difficult days teach you steadiness."
+  },
+  {
+    "id": "q040",
+    "text": "A new beginning is a decision, not a date."
+  },
+  {
+    "id": "q041",
+    "text": "Confidence grows through kept promises."
+  },
+  {
+    "id": "q042",
+    "text": "Work toward peace, not just praise."
+  },
+  {
+    "id": "q043",
+    "text": "Build your life with deliberate choices."
+  },
+  {
+    "id": "q044",
+    "text": "Even a slow step changes the distance."
+  },
+  {
+    "id": "q045",
+    "text": "Make consistency a kind of courage."
+  },
+  {
+    "id": "q046",
+    "text": "Your attention is more valuable than noise."
+  },
+  {
+    "id": "q047",
+    "text": "Practice until the unfamiliar feels possible."
+  },
+  {
+    "id": "q048",
+    "text": "Choose effort that leaves you stronger."
+  },
+  {
+    "id": "q049",
+    "text": "Leave space for a better idea."
+  },
+  {
+    "id": "q050",
+    "text": "The strongest roots grow without an audience."
+  },
+  {
+    "id": "q051",
+    "text": "Small improvements deserve honest credit."
+  },
+  {
+    "id": "q052",
+    "text": "Learn to begin before certainty arrives."
+  },
+  {
+    "id": "q053",
+    "text": "A calm mind can make bold choices."
+  },
+  {
+    "id": "q054",
+    "text": "Rest is part of a lasting rhythm."
+  },
+  {
+    "id": "q055",
+    "text": "Protect the time that builds your future."
+  },
+  {
+    "id": "q056",
+    "text": "Keep your goals bigger than your distractions."
+  },
+  {
+    "id": "q057",
+    "text": "Be proud of the effort nobody sees."
+  },
+  {
+    "id": "q058",
+    "text": "A setback can sharpen your direction."
+  },
+  {
+    "id": "q059",
+    "text": "Make your intentions visible through action."
+  },
+  {
+    "id": "q060",
+    "text": "One focused hour can change the day."
+  },
+  {
+    "id": "q061",
+    "text": "Do what matters before what looks impressive."
+  },
+  {
+    "id": "q062",
+    "text": "Build momentum with a manageable first step."
+  },
+  {
+    "id": "q063",
+    "text": "Choose progress that fits your values."
+  },
+  {
+    "id": "q064",
+    "text": "Your best work begins with a clear mind."
+  },
+  {
+    "id": "q065",
+    "text": "A little discipline can make room for freedom."
+  },
+  {
+    "id": "q066",
+    "text": "Treat each attempt as a chance to learn."
+  },
+  {
+    "id": "q067",
+    "text": "Stay curious when the plan changes."
+  },
+  {
+    "id": "q068",
+    "text": "The future grows from what you practice."
+  },
+  {
+    "id": "q069",
+    "text": "Be kind to yourself while you improve."
+  },
+  {
+    "id": "q070",
+    "text": "Progress is a collection of honest choices."
+  },
+  {
+    "id": "q071",
+    "text": "Let your purpose outlast the difficult moment."
+  },
+  {
+    "id": "q072",
+    "text": "Create a life you do not need to escape."
+  }
 ]

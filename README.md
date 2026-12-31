@@ -4,10 +4,10 @@ A lightweight, GitHub-hosted typography-poster prompt system.
 
 ## What it does
 - Keeps the reusable design skill in `skill/SKILL.md`.
-- Supports twice-daily GitHub Actions (09:00 and 21:00 Asia/Karachi). Automatic scheduling is currently paused; manual dispatch is available.
+- Runs twice daily using GitHub Actions (09:00 and 21:00 Asia/Karachi); manual dispatch is also available.
 - Reads and validates the skill before preparing each design brief.
 - Selects an unused quote and checks duplicates by stable ID, normalized text and SHA-256 fingerprint.
-- Saves each generated prompt brief under `outputs/` and updates `data/history.json`.
+- Saves each generated prompt brief under `outputs/`, a real 1080 × 1350 PNG under `outputs/images/`, and updates `data/history.json` only after rendering succeeds.
 - Requires every poster prompt to place the exact **OutLawZ** signature small and elegant at the very bottom, centered beneath the quote and safely inside the canvas.
 
 ## Editable offline poster template
@@ -20,7 +20,7 @@ The persistent history is the source of truth. Legacy records without a fingerpr
 GitHub is the source of truth. No Google Sheet, external database, or API key is required for this initial version.
 
 ## Important limitation
-The scheduled workflow creates a complete image-generation prompt/brief; it does not render an image or publish to social media. Actual image rendering and social-media auto-publishing require supported provider/platform connectors and their permissions. No API key is assumed or stored.
+The scheduled workflow creates a PNG poster using the editable HTML typography template in Chrome, plus the associated brief. It is not an AI-image provider and never publishes to social media. No API key is required. If rendering fails, the brief and history are not consumed; re-running the same successful workflow is idempotent.
 
 ## Run manually
 GitHub → Actions → **Typography Poster — Twice Daily** → Run workflow.
@@ -36,7 +36,8 @@ Edit `data/quotes.json`. Give every quote a stable unique `id` and exact `text`.
 
 ## Files
 - `skill/SKILL.md`: design skill and mandatory signature rules.
-- `scripts/generate.py`: scheduler-side generator and duplicate guard.
+- `scripts/generate.py`: brief generator and duplicate guard.
+- `scripts/generate_and_render.py` and `scripts/render-poster.cjs`: automatic PNG export and validation.
 - `data/quotes.json`: local quote bank.
 - `data/history.json`: persistent generation history.
 - `outputs/`: generated prompt briefs.

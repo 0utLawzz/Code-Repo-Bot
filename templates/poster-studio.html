@@ -2,24 +2,51 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OutLawZ · Typography Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111719;color:#f5eee0;font:15px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:30px;display:grid;grid-template-columns:minmax(260px,340px) minmax(280px,1fr);gap:34px;align-items:start}aside{padding:24px;border:1px solid #34423f;border-radius:22px;background:#192321;box-shadow:0 14px 50px #0003}h1{font-size:28px;line-height:1.15;letter-spacing:-1.2px;margin:5px 0 12px}p{color:#b9c4bc;line-height:1.5;font-size:13px}label{display:block;font-size:11px;letter-spacing:1.3px;font-weight:700;color:#d6b66e;margin:21px 0 7px}textarea,select{width:100%;border:1px solid #41534d;border-radius:10px;background:#0e1715;color:#f4ead2;padding:12px;font:inherit}textarea{min-height:105px;resize:vertical}button{background:#d6b66e;color:#192321;font-weight:800;border:0;border-radius:10px;padding:13px;width:100%;margin-top:18px;cursor:pointer}button:hover{background:#f3ca7a}.preview{max-width:600px;width:100%;margin:auto}canvas{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 18px 60px #0006}small{display:block;color:#a1aea5;margin-top:12px;text-align:center}#error{color:#ffd695;min-height:1em}@media(max-width:700px){main{padding:14px;gap:18px;grid-template-columns:1fr}aside{padding:18px}.preview{max-width:520px}}
-</style></head><body><main><aside><p style="letter-spacing:2px;color:#d6b66e;font-weight:700">OUTLAWZ / STUDIO</p><h1>Typography<br>Poster Builder</h1><p>Editable 4:5 poster. Exact wording, intentional visual hierarchy, one small signature.</p><label for="quote">QUOTATION</label><textarea id="quote" maxlength="180">Make progress, not excuses.</textarea><label for="theme">DESIGN FAMILY</label><select id="theme"><option value="earth">Retro Earth Tone</option><option value="navy">Kinetic Editorial</option><option value="swiss">Swiss Grid</option><option value="bold">Minimal Bold</option><option value="neo">Neo-Brutalist</option><option value="experimental">Experimental Type</option></select><label for="emphasis">HIGHLIGHT WORD (OPTIONAL)</label><input id="emphasis" value="progress" style="width:100%;background:#0e1715;border:1px solid #41534d;border-radius:10px;color:#f4ead2;padding:12px;font:inherit"><button id="download">Export PNG · 1080 × 1350</button><p id="error"></p></aside><section class="preview"><canvas id="poster" width="1080" height="1350" role="img" aria-label="Typography poster preview"></canvas><small>Offline · no watermark · no upload required</small></section></main>
+</style></head><body><main><aside><p style="letter-spacing:2px;color:#d6b66e;font-weight:700">OUTLAWZ / STUDIO</p><h1>Typography<br>Poster Builder</h1><p>Editable 4:5 poster. Condensed, oversized type, tight editorial layout, selective vertical words, and one small signature.</p><label for="quote">QUOTATION</label><textarea id="quote" maxlength="180">Make progress, not excuses.</textarea><label for="theme">DESIGN FAMILY</label><select id="theme"><option value="earth">Retro Earth Tone</option><option value="navy">Kinetic Editorial</option><option value="swiss">Swiss Grid</option><option value="bold">Minimal Bold</option><option value="neo">Neo-Brutalist</option><option value="experimental">Experimental Type</option></select><label for="emphasis">HIGHLIGHT WORD (OPTIONAL)</label><input id="emphasis" value="progress" style="width:100%;background:#0e1715;border:1px solid #41534d;border-radius:10px;color:#f4ead2;padding:12px;font:inherit"><button id="download">Export PNG · 1080 × 1350</button><p id="error"></p></aside><section class="preview"><canvas id="poster" width="1080" height="1350" role="img" aria-label="Typography poster preview"></canvas><small>Offline · no watermark · no upload required</small></section></main>
 <script>
-const themes={earth:{bg:'#202b2b',fg:'#e8ddb7',accent:'#d9a441',muted:'#a9b9ac',align:'left'},navy:{bg:'#172b45',fg:'#f4f3ee',accent:'#f0a0a4',muted:'#d0d9e8',align:'left'},swiss:{bg:'#f1efe8',fg:'#171717',accent:'#c52b2d',muted:'#696661',align:'left'},bold:{bg:'#111111',fg:'#f5f1e8',accent:'#f5f1e8',muted:'#a8a59f',align:'center'},neo:{bg:'#101010',fg:'#f2e8d5',accent:'#f05a28',muted:'#c7b4a0',align:'left'},experimental:{bg:'#17212b',fg:'#c7c9e2',accent:'#e7d96b',muted:'#a1b6c3',align:'right'}};
+const themes={
+earth:{bg:'#202b2b',fg:'#e8ddb7',accent:'#d9a441',muted:'#a9b9ac',align:'left',mode:'sidecar'},
+navy:{bg:'#071923',fg:'#ecf5f5',accent:'#f56e26',muted:'#a0b3ba',align:'left',mode:'sidecar'},
+swiss:{bg:'#f1efe8',fg:'#171717',accent:'#bb292d',muted:'#696661',align:'left',mode:'grid'},
+bold:{bg:'#111111',fg:'#f5f1e8',accent:'#e4bc56',muted:'#a8a59f',align:'center',mode:'stack'},
+neo:{bg:'#151515',fg:'#f1eee4',accent:'#ffcd19',muted:'#b7b1a0',align:'left',mode:'sidecar'},
+experimental:{bg:'#090a0c',fg:'#f1f0ec',accent:'#ed3939',muted:'#737880',align:'right',mode:'offset'}};
 const $=id=>document.getElementById(id),c=$('poster'),ctx=c.getContext('2d'),W=c.width,H=c.height;
-const font=(size,w=900)=>w+' '+size+'px "Arial Black", "Bahnschrift", "Segoe UI", sans-serif';
 const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-function render(){let q=$('quote').value.trim().replace(/\s+/g,' '), words=q.split(' ').filter(Boolean), t=themes[$('theme').value], target=clean($('emphasis').value);
-ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);$('error').textContent='';
-if(!words.length){$('error').textContent='Enter a quotation.';return false}
-let seed=47;for(let n=0;n<38000;n++){seed=(seed*1664525+1013904223)>>>0;let x=seed%W;seed=(seed*1664525+1013904223)>>>0;let y=seed%H;ctx.fillStyle=n%2?'rgba(255,255,255,.019)':'rgba(0,0,0,.035)';ctx.fillRect(x,y,2,2)}
-const margin=102, usable=W-2*margin;let lines=[],i=0,base=words.length<=6?180:words.length<=11?140:95;
-while(i<words.length){let a=words[i];let emph=clean(a)===target&&target;ctx.font=font(base);if(!emph&&i+1<words.length&&clean(words[i+1])!==target&&ctx.measureText((a+' '+words[i+1]).toUpperCase()).width<usable*.95){a+=' '+words[++i]};lines.push({text:a,highlight:!!emph});i++}
-const metrics=lines.map((l,j)=>{let upper=l.text.toUpperCase();let max= l.highlight?base*1.23:base*(j%3===1?.9:1);ctx.font=font(max);let wid=ctx.measureText(upper).width;let size=Math.min(max, max*usable/Math.max(1,wid));return {...l,upper,size}});let height=metrics.reduce((s,l)=>s+l.size*.91+22,0),shrink=Math.min(1,900/height);height*=shrink;
-ctx.textBaseline='middle';let y=H/2-height/2-28;
-for(let l of metrics){let size=l.size*shrink;ctx.font=font(size);ctx.fillStyle=l.highlight?t.accent:t.fg;ctx.textAlign=t.align;let x=t.align==='center'?W/2:t.align==='right'?W-margin:margin;ctx.fillText(l.upper,x,y+size*.45);y+=(l.size*.91+22)*shrink}
-ctx.strokeStyle=t.muted;ctx.globalAlpha=.6;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-38,1179);ctx.lineTo(W/2+38,1179);ctx.stroke();ctx.globalAlpha=1;
-ctx.fillStyle=t.fg;ctx.textAlign='center';ctx.font='italic 35px "Georgia", serif';ctx.fillText('OutLawZ',W/2,1222);
-return true}
+const stop=new Set('a an and as at be by for from if in is it me my no of on or so than the to up we with you your not do are can'.split(' '));
+function bestWord(words){return words.map((v,i)=>({i,n:clean(v),len:clean(v).length})).filter(v=>v.n&&!stop.has(v.n)).sort((a,b)=>b.len-a.len||a.i-b.i)[0]?.i??0}
+function chunks(a){if(a.length<=3)return a.length?[a]:[];let n=Math.ceil(a.length/3),res=[];for(let i=0;i<a.length;i+=n)res.push(a.slice(i,i+n));return res}
+function fit(text,x,y,w,h,color,align='left',vertical=false,compression=3.0){
+ if(!text)return;
+ ctx.save();
+ if(vertical){ctx.translate(x+w/2,y+h/2);ctx.rotate(-Math.PI/2);ctx.translate(-h/2,-w/2);[w,h]=[h,w];x=0;y=0;}
+ const t=text.toUpperCase();ctx.font='900 100px "Impact","Arial Black","DejaVu Sans","Liberation Sans",sans-serif';ctx.textBaseline='alphabetic';const m=ctx.measureText(t);
+ let left=m.actualBoundingBoxLeft||0,right=m.actualBoundingBoxRight||m.width,up=m.actualBoundingBoxAscent||78,down=m.actualBoundingBoxDescent||18,bw=Math.max(1,left+right),bh=Math.max(1,up+down);
+ let sy=h/bh,sx=w/bw;sx=Math.min(sx,sy*1.15);sy=Math.min(sy,sx*compression);
+ const ww=bw*sx,hh=bh*sy,ox=align==='center'?(w-ww)/2:align==='right'?w-ww:0;
+ ctx.translate(x+ox,y+(h-hh)/2);ctx.scale(sx,sy);ctx.fillStyle=color;ctx.fillText(t,left,up);ctx.restore();
+}
+function render(){let q=$('quote').value.trim().replace(/\s+/g,' '),words=q.split(' ').filter(Boolean),t=themes[$('theme').value],target=clean($('emphasis').value);
+ ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);$('error').textContent='';
+ if(!words.length){$('error').textContent='Enter a quotation.';return false}
+ let seed=47;for(let n=0;n<34000;n++){seed=(seed*1664525+1013904223)>>>0;let x=seed%W;seed=(seed*1664525+1013904223)>>>0;let y=seed%H;ctx.fillStyle=n%2?'rgba(255,255,255,.022)':'rgba(0,0,0,.038)';ctx.fillRect(x,y,2,2)}
+ let k=target?words.findIndex(w=>clean(w)===target):-1;if(k<0)k=bestWord(words);
+ let rows=[...chunks(words.slice(0,k)).map(a=>({a,main:false})),{a:[words[k]],main:true},...chunks(words.slice(k+1)).map(a=>({a,main:false}))];
+ // The words stay in their original reading order. A short word can become a vertical sidecar.
+ let gap=14,margin=86,boxW=W-2*margin,available=990-((rows.length-1)*gap);
+ let weights=rows.map(r=>r.main?(words.length<=3?1.72:2.15):r.a.length>1?1.18:.86),sum=weights.reduce((a,b)=>a+b,0);
+ let y=100;
+ for(let i=0;i<rows.length;i++){let r=rows[i],h=available*weights[i]/sum;let accent=r.main?t.accent:t.fg;
+  if(r.main){fit(r.a[0],margin,y,boxW,h,accent,t.align,false,3.4);}
+  else if(r.a.length>1 && (t.mode==='sidecar'||t.mode==='offset') && clean(r.a[0]).length<=8){let sw=Math.min(190,Math.max(96,h*.29));fit(r.a[0],margin,y,sw,h,t.muted,'center',true,2.3);fit(r.a.slice(1).join(' '),margin+sw+18,y,boxW-sw-18,h,t.fg,t.align,false,2.9);}
+  else if(r.a.length>1&&t.mode==='grid'){let width=boxW/r.a.length;for(let j=0;j<r.a.length;j++)fit(r.a[j],margin+j*width,y,width-14,h,t.fg,'left',false,2.9);}
+  else{fit(r.a.join(' '),margin,y,boxW,h,accent,t.align,false,t.mode==='stack'?2.4:2.9);}
+  y+=h+gap;
+ }
+ ctx.strokeStyle=t.muted;ctx.globalAlpha=.65;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-38,1179);ctx.lineTo(W/2+38,1179);ctx.stroke();ctx.globalAlpha=1;
+ ctx.textBaseline='middle';ctx.fillStyle=t.fg;ctx.textAlign='center';ctx.font='italic 35px "Georgia", serif';ctx.fillText('OutLawZ',W/2,1222);
+ return true
+}
 ['quote','theme','emphasis'].forEach(id=>$(id).addEventListener('input',render));
 $('download').onclick=()=>{if(!render())return;const a=document.createElement('a');a.download='OutLawZ_Typography_Poster.png';a.href=c.toDataURL('image/png');a.click()};render();
 </script></body></html>
