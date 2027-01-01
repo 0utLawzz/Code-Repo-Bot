@@ -148,6 +148,19 @@
       "image_sha256": "6811a00751c15b2287412c4e43f5e5a135ac6362df6646d250784b72513bb106",
       "rendered_at_utc": "2026-12-31T23:59:35.982615+00:00",
       "generation_key": "53058889802"
+    },
+    {
+      "quote_id": "q006",
+      "quote_text": "Discipline creates freedom.",
+      "quote_hash": "e8fefb58743bb33d3d332f45a8ea16b25ee99c3f70e52d474c231377ad15d2fa",
+      "style": "Neo-Brutalist",
+      "generated_at_utc": "2027-01-01T12:18:18.608759+00:00",
+      "run_slot": "morning",
+      "output": "outputs/20270101-121818-morning-discipline-creates-freedom.md",
+      "image_path": "outputs/images/20270101-121818-morning-discipline-creates-freedom-q006.png",
+      "image_sha256": "143c79baa49ea64c3c2706aa8a6a4382ef8da1cb00927176fdc368946af92e56",
+      "rendered_at_utc": "2027-01-01T12:18:32.064495+00:00",
+      "generation_key": "53137310631"
     }
   ]
 }
