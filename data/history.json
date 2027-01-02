@@ -174,6 +174,19 @@
       "image_sha256": "71bc4ae360866317d8555c47f1edc8852ebce12b8e5125cc309b8aa91fdec135",
       "rendered_at_utc": "2027-01-01T21:58:54.793204+00:00",
       "generation_key": "53205872334"
+    },
+    {
+      "quote_id": "q008",
+      "quote_text": "Be stronger than your excuses.",
+      "quote_hash": "30763af4fc4b515ab37bedb74bee24c134d3a37abf72e163b358fe2a2f5823bb",
+      "style": "Retro Earth Tone",
+      "generated_at_utc": "2027-01-02T11:11:37.855373+00:00",
+      "run_slot": "morning",
+      "output": "outputs/20270102-111137-morning-be-stronger-than-your-excuses.md",
+      "image_path": "outputs/images/20270102-111137-morning-be-stronger-than-your-excuses-q008.png",
+      "image_sha256": "f4919d050b749dc99e0c163e7a880bee3fbc287afd0a99d1a7b3f5a9e8122041",
+      "rendered_at_utc": "2027-01-02T11:11:44.383143+00:00",
+      "generation_key": "53289187815"
     }
   ]
 }
